@@ -23,4 +23,4 @@ Research computing splits into two broad categories:
 - Jobs can be paused and restarted on different computer hardware 
 - Total throughput time matters more than a single job's speed
 
-
+ 
