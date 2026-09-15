@@ -10,13 +10,13 @@ It's time to start using computing resources when:
 
 ## Different types of computing 
 
-## When to use HPC vs HTC
+### When to use HPC vs HTC
 **Use HPC (Zest here at Syracuse)** when:
 - The job needs multiple coordinated nodes simultaneously 
 - You need identical hardware for the job to run
 - The job is one large computation rather than many small ones
 
-**Use OrangeGrid (HTC)** when:
+**Use HTC (OrangeGrid here  at Syracuse)** when:
 - You have hundreds or thousands of independent jobs that each need a single node/GPU
 - Jobs can be paused and restarted on different computer hardware 
 - Total throughput time matters more than a single job's speed
