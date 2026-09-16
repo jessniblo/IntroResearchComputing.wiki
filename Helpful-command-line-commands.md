@@ -1,4 +1,3 @@
-# Linux Command Line Reference
 
 A brief overview of important Linux command-line tasks:
 ---
