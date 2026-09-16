@@ -7,14 +7,18 @@ A computer needs a few basic things to do work:
  - Memory (RAM): temporary storage while the CPU/GPU works 
  - Storage: where files live 
 
+---
+
 TODO: CPUs vs GPUs -- insert image
 
 - **CPU** — a small number cores, good at handling varied, sequential steps (general-purpose work).
 - **GPU** — thousands of small, simple cores, good at doing the *same* simple calculation across a huge amount of data simultaneously
 
+---
 
 ### 
  
+---
 
 #### When do I use HPC (Zest) resources?
 - The job needs multiple coordinated nodes simultaneously 
