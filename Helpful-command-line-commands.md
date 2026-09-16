@@ -1,7 +1,4 @@
 
-A brief overview of important Linux command-line tasks:
----
-
 ## Navigation & File Basics
 
 ```bash
@@ -11,12 +8,16 @@ cd ..                        # jump back to previous directory
 find . -name "*.pdb"         # find files by name pattern
 ```
 
+---
+
 ## Disk Usage & Storage
 
 ```bash
 du -sh *                     # size of each item in current dir, human-readable
 quota -s                     # check your storage quota (common on shared HPC systems)
 ```
+
+---
 
 ## Viewing & Editing Files
 
@@ -28,11 +29,16 @@ wc -l file.txt               # count lines
 ls file.txt | wc -l          # count how many files
 diff file1.txt file2.txt     # compare two files
 ```
+
+---
+
 ## Permissions
 
 ```bash
 chmod +x script.sh           # make a script executable
 ```
+
+---
 
 ## Signing into the cluster and transferring files to cluster
 
@@ -42,6 +48,8 @@ scp file.txt username@host:/path/to/dest/     # copy file to remote
 scp username@host:/path/to/file.txt .         # copy file from remote
 scp -r localdir/ username@host:/path/         # copy directory recursively
 ```
+
+---
 
 ## HTCondor (OrangeGrid)
 ```bash
