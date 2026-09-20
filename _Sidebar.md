@@ -14,5 +14,5 @@
 <details open>
 <summary><strong>Running Jobs on OrangeGrid</strong></summary>
 - [[Azure VPN]]
-- [[Installing conda]]
+- [[Installing conda|Installing-Conda]]
 - [[Anatomy of a .sub file]]
