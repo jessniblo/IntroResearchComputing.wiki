@@ -31,3 +31,6 @@ Every submit file needs at minimum an `executable` and a `queue` statement. Ever
 | `queue` | Submits the job(s) |
 
 ## Anatomy of a .sh File
+
+
+*** Please see [Examples](https://github.com/jessniblo/IntroResearchComputing/tree/main/OrangeGridPipelines) for different pipelines on OrangeGrid ***
