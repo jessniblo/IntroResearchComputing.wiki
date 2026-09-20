@@ -7,25 +7,9 @@ A computer needs a few basic things to do work:
  - Memory (RAM): temporary storage while the CPU/GPU works 
  - Storage: where files live 
 
----
-
-TODO: CPUs vs GPUs -- insert image
-
-- **CPU** — a small number cores, good at handling varied, sequential steps (general-purpose work).
-- **GPU** — thousands of small, simple cores, good at doing the *same* simple calculation across a huge amount of data simultaneously
-
-When to add more resources:
-Requesting additional resources won't make your pipeline go faster if the underlying logic can't take advantage of the additional resources. If you request 50 CPUs for a process that only does one task a time, then 49 of them are just sitting around doing nothing. The same is true for many GPU processes; more GPUs doesn't mean an image can be processed faster as most image processing mechanisms don't know how to split the dataset across GPUs. You have to write scripts that take advantage of multi-core resources from the start. If you break your pipeline down into a single iteration of a task then you can have the scheduler take advantage of the resources your request.
-
-Examples:
-- **CPU** - If you have a library of 50 different IDRs you want to simulate and there isn't any inter-dependance, you can write your `.sh` to handle just one of those simulations and then pass it a list of the IDRs as a parameter set along with the additional resource request. More on that later.
-- **GPU** - If you have 300 images you need processed, again with no inter-dependance, you can write your `.sh` script to process a single image at a time and then request two or three GPUs along with a parameter set to process each image on its own GPU.
-
-Pitfalls / Gotchas:
-- Lookout for places where you can 'pause' your analysis and adjust resources. Saving a set of images or files to storage and then kick off another, more specialized process, with more accurate resources is often better and more efficient than trying to do everything all at once
-- Requesting to many resources means your job is very unlikely to get picked up or prioritized. Try and request less than 50 CPUs or 2 GPUs at a time, any more and you might wait for longer than your job would have taken to run on less resources.
-- With HTC, CPUs and GPUs can only perform one task on them at a time
-- 
+#### CPUs vs GPUs 
+- **CPU**: a small number cores, good at handling varied, sequential steps (general-purpose work).
+- **GPU**: thousands of small, simple cores, good at one very specific kind of speedup: applying the *same* simple operation to a huge amount of data **all at once, simultaneously**
 
 ---
 
