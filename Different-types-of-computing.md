@@ -18,7 +18,7 @@ TODO: CPUs vs GPUs -- insert image
 
 ### High Throughput Computing (HTC)
 
-OrangeGrid, SU's HTC system, is built from whatever hardware is available. These can be old servers, some new servers, some with GPUs and some without, and some are even borrowed idle desktop computers. Rather than trying to make all of this hardware identical, OrangeGrid embraces the mismatch: every job you submit gets independently matched to *whichever* node can satisfy what that specific job needs. This enables you to get a ton of independent jobs done fast as opposed to waiting for hours for serial jobs to complete.  (ie: the human proteome has ~20,000 proteins.  Embedding with ESM2 serially takes about 30 hours, but breaking the sequences into smaller jobs makes this happen in ~20 minutes.
+OrangeGrid, SU's HTC system, is built from whatever hardware is available. These can be old servers, some new servers, some with GPUs and some without, and some are even borrowed idle desktop computers. Rather than trying to make all of this hardware identical, OrangeGrid embraces the mismatch: every job you submit gets independently matched to *whichever* node can satisfy what that specific job needs. This enables you to get a ton of independent jobs done fast as opposed to waiting for hours for serial jobs to complete.  (ie: the human proteome has ~20,000 proteins.  Embedding with ESM2 serially takes about 30 hours, but breaking the sequences into smaller jobs makes this happen in ~20 minutes.)
 
 Here's how this works:
 
@@ -69,7 +69,7 @@ After logging in:
 ---
 ### High Performance Computing (HPC)
 
-Zest, our HPC system, purposely keeps its nodes **deliberately identical** on every node. That uniformity is what makes it possible for **multiple nodes to work together on a single job**, since Slurm can reserve an interchangeable block of matching nodes without worrying about one node being slower or differently configured than the others. This also helps with compiled programs (Gromacs) that isn't available through conda because we don't need to worry about the job ending up on an incompatible machine.
+Zest, our HPC system, purposely keeps its nodes **deliberately identical** on every node. That uniformity is what makes it possible for **multiple nodes to work together on a single job**, since Slurm can reserve an interchangeable block of matching nodes without worrying about one node being slower or differently configured than the others. This also helps with compiled programs (Gromacs) that isn't available through conda because we don't need to worry about the job ending up on an incompatible machine. (ie: MD simulations break the calculation into tiny subdomains to increase computational efficiency. Without identical nodes, the some subdomains will fail and the job will die.)
 
 
 ```
