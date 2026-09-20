@@ -8,7 +8,7 @@
    bash Miniconda3-latest-Linux-x86_64.sh
 ```
    - Accept the license
-   - Choose an install location (see note below on storage quotas)
+   - Choose an install location (I recommend /home/{username})
    - Say `yes` when asked to initialize conda
 
 3. **Reload your shell**
