@@ -15,10 +15,10 @@
 <details open>
 <summary><strong>Understanding the Clusters</strong></summary>
 
-- [[Different types of computing|Different-types-of-computing]]
-  - [[What Is a Computer?|Different-types-of-computing#what-is-a-computer]]
-  - [[High Throughput Computing (HTC)|Different-types-of-computing#high-throughput-computing-htc]]
-  - [[High Performance Computing (HPC)|Different-types-of-computing#high-performance-computing-hpc]]
+
+- [[What Is a Computer?|Different-types-of-computing#what-is-a-computer]]
+- [[High Throughput Computing (HTC)|Different-types-of-computing#high-throughput-computing-htc]]
+- [[High Performance Computing (HPC)|Different-types-of-computing#high-performance-computing-hpc]]
 
 </details>
 
