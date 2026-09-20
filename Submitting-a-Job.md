@@ -13,7 +13,7 @@ Keeping them separate is intentional:
 
 A `.sub` file (HTCondor submit description file) tells HTCondor **what to run**, **what resources it needs**, and **where to send output**. This page breaks down the common directives.
 
-## Basic Structure
+### Basic Structure
 
 Every submit file needs at minimum an `executable` and a `queue` statement. Everything else configures resources, logging, and how arguments get passed in.
 
@@ -29,6 +29,65 @@ Every submit file needs at minimum an `executable` and a `queue` statement. Ever
 | `requirements` | How to restrict which machines can run the job |
 | `output` / `error` / `log` | Paths for stdout, stderr, and HTCondor's log |
 | `queue` | Submits the job(s) |
+
+
+### Queue Statement Variants
+
+The `queue` line is what actually submits jobs, and it comes in a few forms:
+
+**1. Queue one job with no variables:**
+```bash
+queue
+```
+
+Submits exactly **one** job using whatever is already written in `executable` and `arguments`
+
+**2. Multiple identical copies:**
+```bash 
+queue 5
+```
+Submits **5 identical jobs**. Useful if your script has some randomness inside it (e.g. different random seeds each run).
+
+**3. Looping over a SHORT explicit list:**
+```bash
+queue data in (Dataset1, Dataset2, Dataset3)
+```
+Submits **3 jobs**, one per item in the list. Inside the `.sub` file, `$(data)` becomes `Dataset1` in job 1, `Dataset2` in job 2, `Dataset3` in job 3.
+
+**4. Looping over a list stored in a separate file:**
+```bash
+queue protein from protein_list.txt
+```
+Same idea as #3, but the values live in a separate text file (`protein_list.txt`), one value per line. Better than #3 once your list gets long, or if you want to regenerate the list without editing the `.sub` file itself. 
+
+**5. Looping over multiple variables at once, from a file: **
+```bash
+queue trial,protein from trials_proteins.txt
+```
+Same as #4, but each line of the file has **two comma-separated values**, unpacked into **two variables**.  This is how you sweep combinations (e.g. multiple replicates × multiple constructs) without writing out every job by hand. Can expand to as many variables as you wish.
+
+See [CALVADOS example]() for how I've set this up. 
+
+**6. Looping over files that match a pattern:**
+```bash
+queue fasta_file matching to_run/*.fasta
+```
+Instead of a fixed list, this looks at the **filesystem** and queues one job **per file** that matches the wildcard pattern. If `to_run/` contains `human.fasta`, `mouse.fasta`, and `yeast.fasta`, this queues 3 jobs, with `$(fasta_file)` set to the full path of each matching file in turn.
+
+See [esm example]() for how I've set this up. 
+
+#### Quick comparison
+
+| Pattern | Use when... |
+|---|---|
+| `queue` | You just want to run the job once |
+| `queue N` | You want N identical copies (e.g. random seeds) |
+| `queue var in (...)` | Small, fixed list you're happy to type inline |
+| `queue var from file.txt` | Longer list, one value per line, kept in a separate file |
+| `queue var1,var2 from file.txt` | Sweeping combinations of 2+ variables together |
+| `queue var matching pattern` | You want "one job per file in this folder," no list file to maintain |
+
+
 
 ## Anatomy of a .sh File
 
