@@ -60,7 +60,7 @@ queue protein from protein_list.txt
 ```
 Same idea as #3, but the values live in a separate text file (`protein_list.txt`), one value per line. Better than #3 once your list gets long, or if you want to regenerate the list without editing the `.sub` file itself. 
 
-**5. Looping over multiple variables at once, from a file: **
+**5. Looping over multiple variables at once, from a file:**
 ```bash
 queue trial,protein from trials_proteins.txt
 ```
