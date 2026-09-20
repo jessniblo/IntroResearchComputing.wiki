@@ -31,7 +31,7 @@ Every submit file needs at minimum an `executable` and a `queue` statement. Ever
 | `request_gpus` | Number of GPUs to reserve |
 | `requirements` | How to restrict which machines can run the job |
 | `output` / `error` / `log` | Paths for stdout, stderr, and HTCondor's log |
-| `queue` | Submits the job(s) |
+| `queue` | Submits the job or a batch of jobs |
 
 ### Example `.sub` Script
 
@@ -78,7 +78,13 @@ Here's some advice to get started:
 
 - **CPUs:** Most scripts only use **1 core** unless specifically written for multiprocessing/parallel support. If you're not sure, start with `request_cpus = 1` or `request_cpus = 2`.
 - **Memory:** Size to your **largest** expected file. `request_memory = 10GB` is probably a reasonable starting point.
-- **GPUs:** Request one (see [+request_gpus](#request_gpus) below). Almost no analysis outside of deep learning is set up to split a single analysis over multiple GPUs, so you'll see a speed benefit with multiple jobs each requiring 1 GPU.
+- **GPUs:** Request one (see [+request_gpus](#request_gpus) below). Almost no analysis outside of deep learning is set up to split a single analysis over multiple GPUs. The speed-up from HTC will be seen with multiple jobs each requiring 1 GPU.
+
+**Reminder**: Requesting additional resources won't make your analysis go faster if the underlying script doesn't use them. For instance, if you request 50 CPUs for a process that only does one calculation at a time, then 49 CPUs are idle doing nothing. You need to write scripts that take advantage of multi-core resources from the start by breaking your pipeline down.
+
+#### Places that you may be able to optimize workflows:
+- Locations you can 'pause' your analysis. Saving a set of images or output files to storage and then kicking off secondary script is often better and more efficient than trying to do everything all at once (ie: I run an Re analysis on all my simulations (1800 sequences x 3 replicates x 5 conditions) and save the output as a .npy file.  Then I run a npy_to_csv script, which takes seconds. Running the full analysis serially would take ~24 hours).
+- Requesting too many resources means your job may not get picked up or prioritized. The goal is many tiny jobs and flooding the field, not few massive jobs.
 
 #### `+request_gpus`
 
