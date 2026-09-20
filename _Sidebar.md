@@ -15,7 +15,7 @@
 <summary><strong>Running Jobs on OrangeGrid</strong></summary>
 
 - [[Installing conda|Installing-Conda]]
-- [[Anatomy of a .sub file|Sub-Files]]
+- [[Anatomy of submission files|Submitting-a-Job]]
 - [HTCondor Docs](https://htcondor.readthedocs.io/en/latest/)
 
 </details>
