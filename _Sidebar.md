@@ -8,5 +8,5 @@
 
 - [[Helpful Command Line Commands|Helpful-command-line-commands]]
 - [Good Neighbor Policy](https://docs.syr.edu/ResearchComputing/good-neighbor-policy.html)
-
+- [Contact Research Computing] (https://researchcomputing.syr.edu/contact/)
 </details>
