@@ -1,4 +1,4 @@
-##A brief overview of different computing systems 
+## A brief overview of different computing systems 
 
 ### What is a computer? 
 
