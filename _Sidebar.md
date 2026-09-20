@@ -16,5 +16,6 @@
 
 - [[Installing conda|Installing-Conda]]
 - [[Anatomy of a .sub file|Sub-Files]]
+- [HTCondor Docs](https://htcondor.readthedocs.io/en/latest/)
 
 </details>
