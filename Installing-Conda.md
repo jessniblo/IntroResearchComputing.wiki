@@ -1,5 +1,3 @@
-# Installing Conda
-
 1. **Download the installer**
 ```bash
    wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
