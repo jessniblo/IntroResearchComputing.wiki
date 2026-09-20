@@ -39,7 +39,9 @@ Every submit file needs at minimum an `executable` and a `queue` statement. Ever
 2. **Over-requesting** wastes shared resources and may cause issues matching your job to an available node.
 
 Here's some advice to get started: 
-
+- **CPUs:** Most scripts only use **1 core** unless specifically written for multiprocessing/parallel support. If you're not sure, start with `request_cpus = 1` or `request_cpus = 2`. 
+- **Memory:** Size to your **largest** expected file. `request_memory = 10GB` is probably a reasonable starting point.
+- **GPUs:** Request one (see below). Almost no analysis outside of deep learning is set up to split a single analysis over multiple GPUs, so you'll see a speed benefit with multiple jobs each requiring 1 GPU. 
 
 #### `+request_gpus`
 
@@ -50,6 +52,9 @@ Requirements = TotalGPUS > 0 #restricts jobs to only GPUs
 ```
 Sometimes your job will land on a GPU with an old version of CUDA or not enough memory. You can specify requirements with: 
 ```Requirements = TotalGPUS > 0 && CUDADriverVersion >= 12.0 #restricts to GPUs with CUDA > version 12
+```
+or
+```
  Requirements = TotalGPUS > 0 && CUDAGlobalMemoryMb >= 40000 #restricts to GPUs with at least 40GB of GPU memory
 
 ```
