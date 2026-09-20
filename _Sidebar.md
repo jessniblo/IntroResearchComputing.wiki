@@ -9,6 +9,7 @@
 - [[Helpful Command Line Commands|Helpful-command-line-commands]]
 - [Good Neighbor Policy](https://docs.syr.edu/ResearchComputing/good-neighbor-policy.html)
 - [Contact Research Computing](https://researchcomputing.syr.edu/contact/)
+- [HTCondor Docs](https://htcondor.readthedocs.io/en/latest/)
 
 </details>
 
@@ -26,6 +27,5 @@
     - [[What the .sh Script Contains|Submitting-a-Job#what-the-sh-script-usually-contains]]
     - [[Example .sh Script|Submitting-a-Job#example-sh-script]]
     - [[Common Issues|Submitting-a-Job#common-issues-1]]
-- [HTCondor Docs](https://htcondor.readthedocs.io/en/latest/)
 
 </details>
