@@ -26,7 +26,7 @@ Research computing splits into two broad categories:
  - **high-performance computing (HPC)**, built for large coordinated jobs on identical hardware
  - **high-throughput computing (HTC)**, built for pushing many independent jobs through opportunistically-available machines.
 
-See [insert] for more details on how these are different 🙂
+See [this link](https://github.com/jessniblo/IntroResearchComputing/wiki/Different-types-of-computing#high-throughput-computing-htc) for more details on how these are different 🙂
 
 
  
