@@ -193,7 +193,7 @@ See [esm example](https://github.com/jessniblo/IntroResearchComputing/tree/main/
 ---
 
 ## Anatomy of a `.sh` File
-The `executable` line in a `.sub` file points to a `.sh` script, which contains the details of what to run.
+The `executable` line in a `.sub` file points to a `.sh` script, which contains the details of what to run. This is usually any prep you would do on the command line before an analysis.
 
 ### What the `.sh` script usually contains: 
 - Activating the correct conda environment 
