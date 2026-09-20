@@ -10,3 +10,9 @@
 - [Good Neighbor Policy](https://docs.syr.edu/ResearchComputing/good-neighbor-policy.html)
 - [Contact Research Computing](https://researchcomputing.syr.edu/contact/)
 </details>
+
+<details open>
+<summary><strong>Running Jobs on OrangeGrid</strong></summary>
+- [[Azure VPN]]
+- [[Installing conda]]
+- [[Anatomy of a .sub file]]
