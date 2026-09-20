@@ -1,5 +1,3 @@
-## A brief overview of different computing systems 
-
 ### What is a computer? 
 
 Before getting into cluster-specific terms, it helps to break down what a computer actually is, since you'll be requesting different resources when running jobs.
