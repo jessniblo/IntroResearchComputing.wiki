@@ -19,7 +19,9 @@
 - [[Anatomy of submission files|Submitting-a-Job]]
   - [[The .sub File|Submitting-a-Job#anatomy-of-a-sub-file]]
     - [[Basic Structure|Submitting-a-Job#basic-structure]]
+    - [[Requesting Resources|Submitting-a-Job#requesting-resources]]
     - [[Queue Statement Variants|Submitting-a-Job#queue-statement-variants]]
+    - [[Common Issues|Submitting-a-Job#common-issues]]
   - [[The .sh File|Submitting-a-Job#anatomy-of-a-sh-file]]
 - [HTCondor Docs](https://htcondor.readthedocs.io/en/latest/)
 
