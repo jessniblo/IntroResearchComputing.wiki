@@ -193,5 +193,58 @@ See [esm example](https://github.com/jessniblo/IntroResearchComputing/tree/main/
 ---
 
 ## Anatomy of a `.sh` File
+The `executable` line in a `.sub` file points to a `.sh` script, which contains the details of what to run.
 
+### What the `.sh` script usually contains: 
+- Activating the correct conda environment 
+- `cd`-ing into the right working directory
+- Mapping arguments to the actual script
+
+
+### Example `.sh` script:
+```
+#!/bin/bash
+
+FASTA_FILE=$1
+BASENAME=$(basename "$FASTA_FILE" .fasta)
+SPECIES_NAME=$(echo "$BASENAME" | sed -E 's/_chunk[0-9]+$//')
+OUTPUT_DIR="$HOME/esm_embed/output_pt/${SPECIES_NAME}"
+
+echo "Starting: $SPECIES_NAME"
+echo "FASTA: $FASTA_FILE"
+echo "Output: $OUTPUT_DIR"
+
+# activate conda
+eval "$(/home/$(whoami)/miniconda3/bin/conda shell.bash hook)"
+conda activate esm2
+
+
+mkdir -p "$OUTPUT_DIR"
+
+python "$HOME/esm_embed/esm/scripts/extract.py" esm2_t33_650M_UR50D \
+    "$FASTA_FILE" \
+    "$OUTPUT_DIR" \
+    --repr_layers $(seq 0 33) \
+    --include mean per_tok \
+    --toks_per_batch 4096 \
+    --truncation_seq_length 3000
+
+echo "Done: $SPECIES_NAME"
+```
+
+**What's happening here:**
+- `#!/bin/bash`: Tells the system to run this script with `bash`. Every `.sh` file needs this as its first line.
+- `FASTA_FILE=$1`: Takes the one argument passed from the .sub (see [Example .sub Script](#example-sub-script)) and sets it as a variable
+- `BASENAME=$(basename "$FASTA_FILE" .fasta)`: gets the filename without extension
+- `SPECIES_NAME=$(echo "$BASENAME" | sed -E 's/_chunk[0-9]+$//')`: sets species name without trailing `_chunkN` if present.
+- `OUTPUT_DIR="$HOME/esm_embed/output_pt/${SPECIES_NAME}"`: specifies a path for per-species output.
+- `eval "$(/home/$(whoami)/miniconda3/bin/conda shell.bash hook)"` and `conda activate esm2`: activates the `esm2` conda environment. This two-step pattern (rather than a plain `conda activate`) is needed because HTCondor jobs run in a non-interactive shell, where `conda activate` alone fails.
+- `mkdir -p "$OUTPUT_DIR"`: creates the output directory.
+- `python ".../extract.py" esm2_t33_650M_UR50D "$FASTA_FILE" "$OUTPUT_DIR" ...` : star the python script. 
+
+### Common issues
+
+- Script must be executable. If the job fails immediately with a permissions error, run `chmod +x your_script.sh` before submitting.
+- Argument order matters. `$1`, `$2`, etc. must match the order listed in the `.sub` file's `arguments` line. 
+---
 *** Please see [Examples](https://github.com/jessniblo/IntroResearchComputing/tree/main/OrangeGridPipelines) for different pipelines on OrangeGrid ***
