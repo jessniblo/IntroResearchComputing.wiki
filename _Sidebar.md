@@ -13,7 +13,7 @@
 </details>
 
 <details open>
-<summary><strong>Understanding the Clusters</strong></summary>
+<summary><strong>Understanding Different Cluster Types</strong></summary>
 
 
 - [[What Is a Computer?|Different-types-of-computing#what-is-a-computer]]
