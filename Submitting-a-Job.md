@@ -66,7 +66,7 @@ queue trial,protein from trials_proteins.txt
 ```
 Same as #4, but each line of the file has **two comma-separated values**, unpacked into **two variables**.  This is how you sweep combinations (e.g. multiple replicates × multiple constructs) without writing out every job by hand. Can expand to as many variables as you wish.
 
-See [CALVADOS example]() for how I've set this up. 
+See [CALVADOS example](https://github.com/jessniblo/IntroResearchComputing/tree/main/OrangeGridPipelines/CALVADOS) for how I've set this up. 
 
 **6. Looping over files that match a pattern:**
 ```bash
@@ -74,7 +74,7 @@ queue fasta_file matching to_run/*.fasta
 ```
 Instead of a fixed list, this looks at the **filesystem** and queues one job **per file** that matches the wildcard pattern. If `to_run/` contains `human.fasta`, `mouse.fasta`, and `yeast.fasta`, this queues 3 jobs, with `$(fasta_file)` set to the full path of each matching file in turn.
 
-See [esm example]() for how I've set this up. 
+See [esm example](https://github.com/jessniblo/IntroResearchComputing/tree/main/OrangeGridPipelines/esm_embed) for how I've set this up. 
 
 #### Quick comparison
 
@@ -87,6 +87,12 @@ See [esm example]() for how I've set this up.
 | `queue var1,var2 from file.txt` | Sweeping combinations of 2+ variables together |
 | `queue var matching pattern` | You want "one job per file in this folder," no list file to maintain |
 
+
+### Common issues
+
+- Excluding a bad node (e.g. `Machine != "CRUSH-NODE-10-5-5-5"`) is a good pattern if you find that specific nodes cause failures. You can tell this is happening when jobs finish instantly.  Check the .log file for which node it was on. If that fails, try `condor_history -l <ClusterId>.<ProcId>`. 
+- `queue ... matching` submits a job per file at submission time. If you add new files to the directory after submission, you'll need to resubmit to pick them up.
+- Log directories must exist before submission, HTCondor won't create the `logs/` folder. 
 
 
 ## Anatomy of a .sh File
