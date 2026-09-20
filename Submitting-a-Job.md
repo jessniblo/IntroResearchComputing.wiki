@@ -30,6 +30,37 @@ Every submit file needs at minimum an `executable` and a `queue` statement. Ever
 | `output` / `error` / `log` | Paths for stdout, stderr, and HTCondor's log |
 | `queue` | Submits the job(s) |
 
+### Example .sub script
+Here is an example .sub script:
+```
+environment = "HOME=$ENV(HOME)"
+executable = $ENV(HOME)/esm_embed/run_esm2_to_embed.sh
+arguments  = $(fasta_file)
+
+
+requirements = TotalGPUS > 0 && (CUDACapability >= 6.0) && (Machine != "CRUSH-NODE-10-5-5-5")
++request_gpus  = 1
+request_cpus   = 6
+request_memory = 20GB
+request_disk   = 5GB
+
+output = $ENV(HOME)/esm_embed/logs/esm2_$(Cluster)_$(Process).out
+error  = $ENV(HOME)/esm_embed/logs/esm2_$(Cluster)_$(Process).err
+log    = $ENV(HOME)/esm_embed/logs/esm2_$(Cluster)_$(Process).log
+
+queue fasta_file matching $ENV(HOME)/esm_embed/fastas/to_run/*.fasta
+```
+
+**What's happening here:**
+- `environment = "HOME=$ENV(HOME)"` sets your `HOME` environment variable from the submit machine into the job's environment so the job knows where your home directory is.
+- `executable` points to the `.sh` script that does the actual work (see [[the .sh file section|Submitting-a-Job#anatomy-of-a-sh-file]] below).
+- `arguments = $(fasta_file)` means a fasta is passed into the script as a variable.
+- `Requirements` restricts this job to nodes that actually have GPUs (`TotalGPUS > 0`), with compute capability 6.0+ (`CUDACapability >= 6.0`), while excluding one known-bad node.
+- `+request_gpus = 1` requests a single GPU 
+- `request_cpus`, `request_memory`, `request_disk` reserve the remaining resources.
+- `output`/`error`/`log` use `$(Cluster)_$(Process)` as the filename so each job in the batch gets uniquely named log files 
+- `queue fasta_file matching ...*.fasta` submits one job **per file** found in that folder
+
 
 ### Requesting Resources
 
@@ -41,7 +72,7 @@ Every submit file needs at minimum an `executable` and a `queue` statement. Ever
 Here's some advice to get started: 
 - **CPUs:** Most scripts only use **1 core** unless specifically written for multiprocessing/parallel support. If you're not sure, start with `request_cpus = 1` or `request_cpus = 2`. 
 - **Memory:** Size to your **largest** expected file. `request_memory = 10GB` is probably a reasonable starting point.
-- **GPUs:** Request one (see below). Almost no analysis outside of deep learning is set up to split a single analysis over multiple GPUs, so you'll see a speed benefit with multiple jobs each requiring 1 GPU. 
+- **GPUs:** Request one (see [+request_gpus](#request_gpus) below). Almost no analysis outside of deep learning is set up to split a single analysis over multiple GPUs, so you'll see a speed benefit with multiple jobs each requiring 1 GPU. 
 
 #### `+request_gpus`
 
@@ -51,12 +82,12 @@ Requirements = TotalGPUS > 0 #restricts jobs to only GPUs
 +request_gpus = 1 #tells how many GPUs it needs
 ```
 Sometimes your job will land on a GPU with an old version of CUDA or not enough memory. You can specify requirements with: 
-```Requirements = TotalGPUS > 0 && CUDADriverVersion >= 12.0 #restricts to GPUs with CUDA > version 12
+```
+Requirements = TotalGPUS > 0 && CUDADriverVersion >= 12.0 #restricts to GPUs with CUDA > version 12
 ```
 or
 ```
  Requirements = TotalGPUS > 0 && CUDAGlobalMemoryMb >= 40000 #restricts to GPUs with at least 40GB of GPU memory
-
 ```
 If your job isn't being picked up, try `condor_q -better-analyze <jobid>` to analyze idle job.
 
