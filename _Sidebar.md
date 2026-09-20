@@ -23,6 +23,9 @@
     - [[Queue Statement Variants|Submitting-a-Job#queue-statement-variants]]
     - [[Common Issues|Submitting-a-Job#common-issues]]
   - [[The .sh File|Submitting-a-Job#anatomy-of-a-sh-file]]
+    - [[What the .sh Script Contains|Submitting-a-Job#what-the-sh-script-usually-contains]]
+    - [[Example .sh Script|Submitting-a-Job#example-sh-script]]
+    - [[Common Issues|Submitting-a-Job#common-issues-1]]
 - [HTCondor Docs](https://htcondor.readthedocs.io/en/latest/)
 
 </details>
