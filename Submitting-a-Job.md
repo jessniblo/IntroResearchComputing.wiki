@@ -62,7 +62,7 @@ queue fasta_file matching $ENV(HOME)/esm_embed/fastas/to_run/*.fasta
 - `executable` points to the `.sh` script that does the actual work (see [[the .sh file section|Submitting-a-Job#anatomy-of-a-sh-file]] below).
 - `arguments = $(fasta_file)` means a fasta is passed into the script as a variable.
 - `Requirements` restricts this job to nodes that actually have GPUs (`TotalGPUS > 0`), with compute capability 6.0+ (`CUDACapability >= 6.0`), while excluding one known-bad node.
-- `+request_gpus = 1` requests a single GPU
+- `+request_gpus = 1` requests a single GPU **per job**. If submitting 3 jobs, your overall batch will have 3 GPUs attached to it.
 - `request_cpus`, `request_memory`, `request_disk` reserve the remaining resources.
 - `output`/`error`/`log` use `$(Cluster)_$(Process)` as the filename so each job in the batch gets uniquely named log files
 - `queue fasta_file matching ...*.fasta` submits one job **per file** found in that folder
