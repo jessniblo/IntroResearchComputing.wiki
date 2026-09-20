@@ -6,10 +6,13 @@ Submitting a job on HTCondor involves two paired files that split responsibiliti
 - A **`.sh` file** (aka the executable). This is where the actual work happens (activating conda, running Python, processing data).
 
 Keeping them separate is intentional:
+
 - The `.sub` file changes often (tuning CPU/memory, excluding a bad node) without touching your actual analysis code.
 - The `.sh` file changes when your analysis changes, without needing to touch scheduling logic.
 
-## Anatomy of a .sub File
+---
+
+## Anatomy of a `.sub` File
 
 A `.sub` file (HTCondor submit description file) tells HTCondor **what to run**, **what resources it needs**, and **where to send output**. This page breaks down the common directives.
 
@@ -20,7 +23,7 @@ Every submit file needs at minimum an `executable` and a `queue` statement. Ever
 | Directive | Purpose |
 |---|---|
 | `executable` | Path to the script that HTCondor should run |
-| `arguments` | variables passed to the script |
+| `arguments` | Variables passed to the script |
 | `environment` | Environment variables set inside the job |
 | `request_cpus` | Number of CPU cores to reserve |
 | `request_memory` | RAM to reserve |
@@ -30,9 +33,11 @@ Every submit file needs at minimum an `executable` and a `queue` statement. Ever
 | `output` / `error` / `log` | Paths for stdout, stderr, and HTCondor's log |
 | `queue` | Submits the job(s) |
 
-### Example .sub script
-Here is an example .sub script:
-```
+### Example `.sub` Script
+
+Here is an example `.sub` script:
+
+```bash
 environment = "HOME=$ENV(HOME)"
 executable = $ENV(HOME)/esm_embed/run_esm2_to_embed.sh
 arguments  = $(fasta_file)
@@ -52,15 +57,15 @@ queue fasta_file matching $ENV(HOME)/esm_embed/fastas/to_run/*.fasta
 ```
 
 **What's happening here:**
+
 - `environment = "HOME=$ENV(HOME)"` sets your `HOME` environment variable from the submit machine into the job's environment so the job knows where your home directory is.
 - `executable` points to the `.sh` script that does the actual work (see [[the .sh file section|Submitting-a-Job#anatomy-of-a-sh-file]] below).
 - `arguments = $(fasta_file)` means a fasta is passed into the script as a variable.
 - `Requirements` restricts this job to nodes that actually have GPUs (`TotalGPUS > 0`), with compute capability 6.0+ (`CUDACapability >= 6.0`), while excluding one known-bad node.
-- `+request_gpus = 1` requests a single GPU 
+- `+request_gpus = 1` requests a single GPU
 - `request_cpus`, `request_memory`, `request_disk` reserve the remaining resources.
-- `output`/`error`/`log` use `$(Cluster)_$(Process)` as the filename so each job in the batch gets uniquely named log files 
+- `output`/`error`/`log` use `$(Cluster)_$(Process)` as the filename so each job in the batch gets uniquely named log files
 - `queue fasta_file matching ...*.fasta` submits one job **per file** found in that folder
-
 
 ### Requesting Resources
 
@@ -69,31 +74,39 @@ queue fasta_file matching $ENV(HOME)/esm_embed/fastas/to_run/*.fasta
 1. **Under-requesting** can cause your job to fail or run slowly.
 2. **Over-requesting** wastes shared resources and may cause issues matching your job to an available node.
 
-Here's some advice to get started: 
-- **CPUs:** Most scripts only use **1 core** unless specifically written for multiprocessing/parallel support. If you're not sure, start with `request_cpus = 1` or `request_cpus = 2`. 
+Here's some advice to get started:
+
+- **CPUs:** Most scripts only use **1 core** unless specifically written for multiprocessing/parallel support. If you're not sure, start with `request_cpus = 1` or `request_cpus = 2`.
 - **Memory:** Size to your **largest** expected file. `request_memory = 10GB` is probably a reasonable starting point.
-- **GPUs:** Request one (see [+request_gpus](#request_gpus) below). Almost no analysis outside of deep learning is set up to split a single analysis over multiple GPUs, so you'll see a speed benefit with multiple jobs each requiring 1 GPU. 
+- **GPUs:** Request one (see [+request_gpus](#request_gpus) below). Almost no analysis outside of deep learning is set up to split a single analysis over multiple GPUs, so you'll see a speed benefit with multiple jobs each requiring 1 GPU.
 
 #### `+request_gpus`
 
 Per the [OrangeGrid GPU Resources docs](https://docs.syr.edu/ResearchComputing/resources/orangegrid-specifications#gpu-resources), a GPU job on OrangeGrid needs **two lines, both required**:
+
 ```
 Requirements = TotalGPUS > 0 #restricts jobs to only GPUs
 +request_gpus = 1 #tells how many GPUs it needs
 ```
-Sometimes your job will land on a GPU with an old version of CUDA or not enough memory. You can specify requirements with: 
+
+Sometimes your job will land on a GPU with an old version of CUDA or not enough memory. You can specify requirements with:
+
 ```
 Requirements = TotalGPUS > 0 && CUDADriverVersion >= 12.0 #restricts to GPUs with CUDA > version 12
 ```
+
 or
+
 ```
  Requirements = TotalGPUS > 0 && CUDAGlobalMemoryMb >= 40000 #restricts to GPUs with at least 40GB of GPU memory
 ```
+
 If your job isn't being picked up, try `condor_q -better-analyze <jobid>` to analyze idle job.
 
-#### How do I optimize the requested resources? 
+#### How do I optimize the requested resources?
 
 Submit a small test on 1-2 constructs/images/etc, and check the `.log` file with `tail -n 9 {filename}.log`. Here's an example of showing how HTCondor reports peak usage:
+
 ```
 	Partitionable Resources :    Usage  Request Allocated Assigned
 	   Cpus                 :                 4         4 
@@ -108,6 +121,7 @@ Submit a small test on 1-2 constructs/images/etc, and check the `.log` file with
 The `queue` line is what actually submits jobs, and it comes in a few forms:
 
 **1. Queue one job with no variables:**
+
 ```bash
 queue
 ```
@@ -115,38 +129,48 @@ queue
 Submits exactly **one** job using whatever is already written in `executable` and `arguments`
 
 **2. Multiple identical copies:**
+
 ```bash 
 queue 5
 ```
+
 Submits **5 identical jobs**. Useful if your script has some randomness inside it (e.g. different random seeds each run).
 
 **3. Looping over a SHORT explicit list:**
+
 ```bash
 queue data in (Dataset1, Dataset2, Dataset3)
 ```
+
 Submits **3 jobs**, one per item in the list. Inside the `.sub` file, `$(data)` becomes `Dataset1` in job 1, `Dataset2` in job 2, `Dataset3` in job 3.
 
 **4. Looping over a list stored in a separate file:**
+
 ```bash
 queue protein from protein_list.txt
 ```
-Same idea as #3, but the values live in a separate text file (`protein_list.txt`), one value per line. Better than #3 once your list gets long, or if you want to regenerate the list without editing the `.sub` file itself. 
+
+Same idea as #3, but the values live in a separate text file (`protein_list.txt`), one value per line. Better than #3 once your list gets long, or if you want to regenerate the list without editing the `.sub` file itself.
 
 **5. Looping over multiple variables at once, from a file:**
+
 ```bash
 queue trial,protein from trials_proteins.txt
 ```
-Same as #4, but each line of the file has **two comma-separated values**, unpacked into **two variables**.  This is how you sweep combinations (e.g. multiple replicates × multiple constructs) without writing out every job by hand. Can expand to as many variables as you wish.
 
-See [CALVADOS example](https://github.com/jessniblo/IntroResearchComputing/tree/main/OrangeGridPipelines/CALVADOS) for how I've set this up. 
+Same as #4, but each line of the file has **two comma-separated values**, unpacked into **two variables**. This is how you sweep combinations (e.g. multiple replicates × multiple constructs) without writing out every job by hand. Can expand to as many variables as you wish.
+
+See [CALVADOS example](https://github.com/jessniblo/IntroResearchComputing/tree/main/OrangeGridPipelines/CALVADOS) for how I've set this up.
 
 **6. Looping over files that match a pattern:**
+
 ```bash
 queue fasta_file matching to_run/*.fasta
 ```
+
 Instead of a fixed list, this looks at the **filesystem** and queues one job **per file** that matches the wildcard pattern. If `to_run/` contains `human.fasta`, `mouse.fasta`, and `yeast.fasta`, this queues 3 jobs, with `$(fasta_file)` set to the full path of each matching file in turn.
 
-See [esm example](https://github.com/jessniblo/IntroResearchComputing/tree/main/OrangeGridPipelines/esm_embed) for how I've set this up. 
+See [esm example](https://github.com/jessniblo/IntroResearchComputing/tree/main/OrangeGridPipelines/esm_embed) for how I've set this up.
 
 #### Quick comparison
 
@@ -159,15 +183,15 @@ See [esm example](https://github.com/jessniblo/IntroResearchComputing/tree/main/
 | `queue var1,var2 from file.txt` | Sweeping combinations of 2+ variables together |
 | `queue var matching pattern` | You want "one job per file in this folder," no list file to maintain |
 
-
 ### Common issues
 
-- Excluding a bad node (e.g. `Machine != "CRUSH-NODE-10-5-5-5"`) is a good pattern if you find that specific nodes cause failures. You can tell this is happening when jobs finish instantly.  Check the .log file for which node it was on. If that fails, try `condor_history -l <ClusterId>.<ProcId>`. 
+- Excluding a bad node (e.g. `Machine != "CRUSH-NODE-10-5-5-5"`) is a good pattern if you find that specific nodes cause failures. You can tell this is happening when jobs finish instantly. Check the `.log` file for which node it was on. If that fails, try `condor_history -l <ClusterId>.<ProcId>`.
 - `queue ... matching` submits a job per file at submission time. If you add new files to the directory after submission, you'll need to resubmit to pick them up.
-- Log directories must exist before submission, HTCondor won't create the `logs/` folder. 
-- Sometimes your job will land on a GPU with an old version of CUDA. You can specify requirements as `Requirements = CUDADriverVersion >= 12.0` with the version you need to bypass the error. 
+- Log directories must exist before submission, HTCondor won't create the `logs/` folder.
+- Sometimes your job will land on a GPU with an old version of CUDA. You can specify requirements as `Requirements = CUDADriverVersion >= 12.0` with the version you need to bypass the error.
 
-## Anatomy of a .sh File
+---
 
+## Anatomy of a `.sh` File
 
 *** Please see [Examples](https://github.com/jessniblo/IntroResearchComputing/tree/main/OrangeGridPipelines) for different pipelines on OrangeGrid ***
