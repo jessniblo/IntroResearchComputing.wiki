@@ -13,6 +13,8 @@
 
 <details open>
 <summary><strong>Running Jobs on OrangeGrid</strong></summary>
+
 - [[Installing conda|Installing-Conda]]
 - [[Anatomy of a .sub file|Sub-Files]]
+
 </details>
