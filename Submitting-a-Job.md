@@ -31,6 +31,42 @@ Every submit file needs at minimum an `executable` and a `queue` statement. Ever
 | `queue` | Submits the job(s) |
 
 
+### Requesting Resources
+
+`request_cpus`, `request_memory`, `request_disk`, and `request_gpus` tell HTCondor how much of each resource to reserve for your job. Getting these right matters for two reasons:
+
+1. **Under-requesting** can cause your job to fail or run slowly.
+2. **Over-requesting** wastes shared resources and may cause issues matching your job to an available node.
+
+Here's some advice to get started: 
+
+
+#### `+request_gpus`
+
+Per the [OrangeGrid GPU Resources docs](https://docs.syr.edu/ResearchComputing/resources/orangegrid-specifications#gpu-resources), a GPU job on OrangeGrid needs **two lines, both required**:
+```
+Requirements = TotalGPUS > 0 #restricts jobs to only GPUs
++request_gpus = 1 #tells how many GPUs it needs
+```
+Sometimes your job will land on a GPU with an old version of CUDA or not enough memory. You can specify requirements with: 
+```Requirements = TotalGPUS > 0 && CUDADriverVersion >= 12.0 #restricts to GPUs with CUDA > version 12
+ Requirements = TotalGPUS > 0 && CUDAGlobalMemoryMb >= 40000 #restricts to GPUs with at least 40GB of GPU memory
+
+```
+If your job isn't being picked up, try `condor_q -better-analyze <jobid>` to analyze idle job.
+
+#### How do I optimize the requested resources? 
+
+Submit a small test on 1-2 constructs/images/etc, and check the `.log` file with `tail -n 9 {filename}.log`. Here's an example of showing how HTCondor reports peak usage:
+```
+	Partitionable Resources :    Usage  Request Allocated Assigned
+	   Cpus                 :                 4         4 
+	   Disk (KB)            :        1  5242880   5268170 
+	   Gpus (Average)       :                 1         1 "GPU-e42f3a5a"
+	   Memory (MB)          :     4004    20480     20480 
+
+```
+
 ### Queue Statement Variants
 
 The `queue` line is what actually submits jobs, and it comes in a few forms:
@@ -93,7 +129,7 @@ See [esm example](https://github.com/jessniblo/IntroResearchComputing/tree/main/
 - Excluding a bad node (e.g. `Machine != "CRUSH-NODE-10-5-5-5"`) is a good pattern if you find that specific nodes cause failures. You can tell this is happening when jobs finish instantly.  Check the .log file for which node it was on. If that fails, try `condor_history -l <ClusterId>.<ProcId>`. 
 - `queue ... matching` submits a job per file at submission time. If you add new files to the directory after submission, you'll need to resubmit to pick them up.
 - Log directories must exist before submission, HTCondor won't create the `logs/` folder. 
-
+- Sometimes your job will land on a GPU with an old version of CUDA. You can specify requirements as `Requirements = CUDADriverVersion >= 12.0` with the version you need to bypass the error. 
 
 ## Anatomy of a .sh File
 
