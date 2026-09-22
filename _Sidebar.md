@@ -23,7 +23,7 @@
 </details>
 
 <details open>
-<summary><strong>Running Jobs on OrangeGrid</strong></summary>
+<summary><strong>Running Jobs on OrangeGrid (HTC)</strong></summary>
 
 - [Setting up the VPN to access OrangeGrid](https://su-jsm.atlassian.net/wiki/spaces/ITHELP/pages/159940977/Azure+VPN)
 - [[Signing in|Logging-On]]
