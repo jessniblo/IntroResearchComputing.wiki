@@ -45,7 +45,7 @@
 <summary><strong>Running Jobs on Zest (HPC)</strong></summary>
 
 - [Setting up the VPN to access Zest](https://su-jsm.atlassian.net/wiki/spaces/ITHELP/pages/159940977/Azure+VPN)
-- [[Signing in|Logging-On-Zest]]
+- [[Signing in|Logging-Onto-Zest]]
 - [[Installing conda|Installing-Conda]]
 
 
