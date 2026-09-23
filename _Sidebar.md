@@ -41,3 +41,13 @@
 - [HTCondor Docs](https://htcondor.readthedocs.io/en/latest/)
 
 </details>
+<details open>
+<summary><strong>Running Jobs on Zest (HPC)</strong></summary>
+
+- [Setting up the VPN to access Zest](https://su-jsm.atlassian.net/wiki/spaces/ITHELP/pages/159940977/Azure+VPN)
+- [[Signing in|Logging-On-Zest]]
+- [[Installing conda|Installing-Conda]]
+
+
+
+</details>
